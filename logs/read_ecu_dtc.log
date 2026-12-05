@@ -1,0 +1,576 @@
+Using J2534 interface: 6531-Bosch
+  DLL: C:\Program Files (x86)\Bosch\VTX-VCI\VCI Software (6531-Bosch)\Products\6531-Bosch\Dynamic Link Libraries\BVTX4J32.dll
+Connected (ISO15765 @ 500 kbps)
+
+
+Scanning with KWP2000 (10 85)...
+  probe TX=790 RX=798  [OBD functional (all ECUs)] ... no reply
+  probe TX=793 RX=79B  [SMK (smart key unit)] ... no reply
+  probe TX=7A3 RX=7AB  [PDM (passenger door module)] ... no reply
+  probe TX=7A5 RX=7AD  [TPMS] ... no reply
+  probe TX=7A6 RX=7AE  [TCU / telematics (UVO)] ... no reply
+  probe TX=7A7 RX=7AF  [PGS / SPAS (parking guidance)] ... no reply
+  probe TX=7B0 RX=7B8  [ABS / ESC (Anti-lock Brake / Electronic Stability Control)] ... no reply
+  probe TX=7B2 RX=7BA  [ABS alternate] ... no reply
+  probe TX=7B4 RX=7BC  [ESC alternate] ... no reply
+  probe TX=7C2 RX=7CA  [BCM (Body Control Module)] ... no reply
+  probe TX=7C3 RX=7CB  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C4 RX=7CC  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C5 RX=7CD  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C6 RX=7CE  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C7 RX=7CF  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C8 RX=7D0  [AVN (head unit)] ... no reply
+  probe TX=7CB RX=7D3  [external amplifier] ... no reply
+  probe TX=7D1 RX=7D9  [SRS / Airbag (primary HKMC address)] ... REPLY 50 85  <-- ECU found
+  probe TX=7D2 RX=7DA  [SRS / Airbag (alternate HKMC address)] ... REPLY 7F 10 12  <-- ECU found
+  probe TX=7D3 RX=7DB  [SRS / Airbag (alternate address seen on some models)] ... no reply
+  probe TX=7D4 RX=7DC  [SRS / Airbag (alternate address seen on some models)] ... REPLY 7F 10 12  <-- ECU found
+  probe TX=7D5 RX=7DD  [SRS / Airbag (alternate address seen on some models)] ... no reply
+  probe TX=7D6 RX=7DE  [SRS / Airbag (alternate address seen on some models)] ... no reply
+  probe TX=7D7 RX=7DF  [SRS / Airbag (alternate address seen on some models)] ... no reply
+  probe TX=7E0 RX=7E8  [ECM / PCM (Engine Control Module) [also OBD-II default]] ... REPLY 50 85  <-- ECU found
+  probe TX=7E1 RX=7E9  [TCM (Automatic Transmission Control Module)] ... no reply
+  KWP2000: 4 ECU(s) found.
+
+==============================
+ [KWP]  TX=0x7D1  RX=0x7D9
+ SRS / Airbag (primary HKMC address)
+==============================
+
+Reading DTCs via KWP2000 service 0x18 (ReadDTCByStatus)...
+  session response: 50 85
+  raw response: 7F 18 11
+  negative response: 7F 18 11
+
+Reading DTCs via KWP2000 service 0x13 (ReadDiagnosticTroubleCodes)...
+  session response: 50 85
+  raw response (13 FF FF): 7F 13 11
+  negative response: 7F 13 11
+
+Reading HISTORICAL DTCs via KWP2000 service 0x18 (extended masks)...
+  session response: 50 85
+  Trying KWP service 0x17 (ReadStatusOfDTC)...
+  HKMC 0xAA AA 01: negative 7F AA 11
+  HKMC 0xAA AA 00: negative 7F AA 11
+  HKMC 0xAA AA 04: negative 7F AA 11
+  HKMC 0xB6 B6 00 FF FF: negative 7F B6 11
+  HKMC 0xB6 B6 04 FF FF: negative 7F B6 11
+  No historical DTCs found via KWP extended masks.
+
+Probing service 0x21 (ReadDataByLocalIdentifier) for DTC data...
+  LID 0x01: 61 01 D7 E3 EF 01 00 00 00 11 FF 9A FF 00 00 00 00 FF FF FF 15 D0 F4 00 00 00 00 FF 7E B1 08 15 07 F0 00 00 FF FF FF FF FF
+  LID 0x02: negative 7F 21 12
+  LID 0x03: negative 7F 21 12
+  LID 0x04: negative 7F 21 12
+  LID 0x05: negative 7F 21 12
+  LID 0x06: negative 7F 21 12
+  LID 0x07: negative 7F 21 12
+  LID 0x08: negative 7F 21 12
+  LID 0x09: negative 7F 21 12
+  LID 0x0A: 61 0A 03 00 00 00 F8 07 00
+    ^^^ LID 0x0A: 3 DTC(s) stored
+  LID 0x0B: negative 7F 21 12
+  LID 0x0C: negative 7F 21 12
+  LID 0x0D: negative 7F 21 12
+  LID 0x0E: negative 7F 21 12
+  LID 0x0F: negative 7F 21 12
+  LID 0x10: negative 7F 21 12
+  LID 0x20: negative 7F 21 12
+  LID 0x40: negative 7F 21 12
+  LID 0x80: negative 7F 21 12
+  LID 0x81: negative 7F 21 12
+  LID 0x82: negative 7F 21 12
+  LID 0x83: negative 7F 21 12
+  LID 0x84: negative 7F 21 12
+  LID 0x90: negative 7F 21 12
+  LID 0x91: negative 7F 21 12
+  LID 0xC0: negative 7F 21 12
+  LID 0xC1: negative 7F 21 12
+  LID 0xD0: negative 7F 21 12
+  LID 0xD1: negative 7F 21 12
+  LID 0xFE: negative 7F 21 12
+  LID 0xFF: negative 7F 21 12
+  NOTE: DTC codes below are decoded with ISO 15031-6 bit rules applied
+  to a *proprietary* HKMC byte format.  Treat as approximate / indicative only.
+
+  === LID 0x01 decoded: 3 DTC record(s) x 13 bytes ===
+  Record 0: D7 E3 EF 01 00 00 00 11 FF 9A FF 00 00
+    status=0xD7 [LAMP | PEND | ACTIVE]  DTC=U23EF  occur=0x01
+  Record 1: 00 00 FF FF FF 15 D0 F4 00 00 00 00 FF
+    status=0x00 [none]  DTC=P00FF  occur=0xFF
+  Record 2: 7E B1 08 15 07 F0 00 00 FF FF FF FF FF
+    status=0x7E [HIST | CONF | PEND]  DTC=B3108  occur=0x15
+
+==============================
+ [KWP]  TX=0x7D2  RX=0x7DA
+ SRS / Airbag (alternate HKMC address)
+==============================
+
+Reading DTCs via KWP2000 service 0x18 (ReadDTCByStatus)...
+  session response: 7F 10 12
+  raw response: 7F 18 11
+  negative response: 7F 18 11
+
+Reading DTCs via KWP2000 service 0x13 (ReadDiagnosticTroubleCodes)...
+  session response: 7F 10 12
+  raw response (13 FF FF): 7F 13 11
+  negative response: 7F 13 11
+
+Reading HISTORICAL DTCs via KWP2000 service 0x18 (extended masks)...
+  session response: 7F 10 12
+  Trying KWP service 0x17 (ReadStatusOfDTC)...
+  HKMC 0xAA AA 01: negative 7F AA 11
+  HKMC 0xAA AA 00: negative 7F AA 11
+  HKMC 0xAA AA 04: negative 7F AA 11
+  HKMC 0xB6 B6 00 FF FF: negative 7F B6 11
+  HKMC 0xB6 B6 04 FF FF: negative 7F B6 11
+  No historical DTCs found via KWP extended masks.
+
+Probing service 0x21 (ReadDataByLocalIdentifier) for DTC data...
+  LID 0x01: negative 7F 21 11
+  LID 0x02: negative 7F 21 11
+  LID 0x03: negative 7F 21 11
+  LID 0x04: negative 7F 21 11
+  LID 0x05: negative 7F 21 11
+  LID 0x06: negative 7F 21 11
+  LID 0x07: negative 7F 21 11
+  LID 0x08: negative 7F 21 11
+  LID 0x09: negative 7F 21 11
+  LID 0x0A: negative 7F 21 11
+  LID 0x0B: negative 7F 21 11
+  LID 0x0C: negative 7F 21 11
+  LID 0x0D: negative 7F 21 11
+  LID 0x0E: negative 7F 21 11
+  LID 0x0F: negative 7F 21 11
+  LID 0x10: negative 7F 21 11
+  LID 0x20: negative 7F 21 11
+  LID 0x40: negative 7F 21 11
+  LID 0x80: negative 7F 21 11
+  LID 0x81: negative 7F 21 11
+  LID 0x82: negative 7F 21 11
+  LID 0x83: negative 7F 21 11
+  LID 0x84: negative 7F 21 11
+  LID 0x90: negative 7F 21 11
+  LID 0x91: negative 7F 21 11
+  LID 0xC0: negative 7F 21 11
+  LID 0xC1: negative 7F 21 11
+  LID 0xD0: negative 7F 21 11
+  LID 0xD1: negative 7F 21 11
+  LID 0xFE: negative 7F 21 11
+  LID 0xFF: negative 7F 21 11
+
+==============================
+ [KWP]  TX=0x7D4  RX=0x7DC
+ SRS / Airbag (alternate address seen on some models)
+==============================
+
+Reading DTCs via KWP2000 service 0x18 (ReadDTCByStatus)...
+  session response: 7F 10 12
+  raw response: 7F 18 31
+  negative response: 7F 18 31
+
+Reading DTCs via KWP2000 service 0x13 (ReadDiagnosticTroubleCodes)...
+  session response: 7F 10 12
+  no response
+
+Reading HISTORICAL DTCs via KWP2000 service 0x18 (extended masks)...
+  session response: 7F 10 12
+  Trying KWP service 0x17 (ReadStatusOfDTC)...
+  No historical DTCs found via KWP extended masks.
+
+Probing service 0x21 (ReadDataByLocalIdentifier) for DTC data...
+  LID 0x01: 61 01 07
+  LID 0x02: negative 7F 21 12
+  LID 0x03: negative 7F 21 12
+  LID 0x04: negative 7F 21 12
+  LID 0x05: negative 7F 21 12
+  LID 0x06: negative 7F 21 12
+  LID 0x07: negative 7F 21 12
+  LID 0x08: negative 7F 21 12
+  LID 0x09: negative 7F 21 12
+  LID 0x0A: negative 7F 21 12
+  LID 0x0B: negative 7F 21 12
+  LID 0x0C: negative 7F 21 12
+  LID 0x0D: negative 7F 21 12
+  LID 0x0E: negative 7F 21 12
+  LID 0x0F: negative 7F 21 12
+  LID 0x10: negative 7F 21 12
+  LID 0x20: negative 7F 21 12
+  LID 0x40: negative 7F 21 12
+  LID 0x80: negative 7F 21 12
+  LID 0x81: negative 7F 21 12
+  LID 0x82: negative 7F 21 12
+  LID 0x83: negative 7F 21 12
+  LID 0x84: negative 7F 21 12
+  LID 0x90: negative 7F 21 12
+  LID 0x91: negative 7F 21 12
+  LID 0xC0: negative 7F 21 12
+  LID 0xC1: negative 7F 21 12
+  LID 0xD0: negative 7F 21 12
+  LID 0xD1: negative 7F 21 12
+  LID 0xFE: negative 7F 21 12
+  LID 0xFF: negative 7F 21 12
+
+==============================
+ [KWP]  TX=0x7E0  RX=0x7E8
+ ECM / PCM (Engine Control Module) [also OBD-II default]
+==============================
+
+Reading DTCs via KWP2000 service 0x18 (ReadDTCByStatus)...
+  session response: 50 85
+  raw response: 7F 18 11
+  negative response: 7F 18 11
+
+Reading DTCs via KWP2000 service 0x13 (ReadDiagnosticTroubleCodes)...
+  session response: 50 85
+  raw response (13 FF FF): 7F 13 11
+  negative response: 7F 13 11
+
+Reading HISTORICAL DTCs via KWP2000 service 0x18 (extended masks)...
+  session response: 50 85
+  Trying KWP service 0x17 (ReadStatusOfDTC)...
+  HKMC 0xAA AA 01: negative 7F AA 11
+  HKMC 0xAA AA 00: negative 7F AA 11
+  HKMC 0xAA AA 04: negative 7F AA 11
+  HKMC 0xB6 B6 00 FF FF: negative 7F B6 11
+  HKMC 0xB6 B6 04 FF FF: negative 7F B6 11
+  No historical DTCs found via KWP extended masks.
+
+Probing service 0x21 (ReadDataByLocalIdentifier) for DTC data...
+  LID 0x01: negative 7F 21 11
+  LID 0x02: negative 7F 21 11
+  LID 0x03: negative 7F 21 11
+  LID 0x04: negative 7F 21 11
+  LID 0x05: negative 7F 21 11
+  LID 0x06: negative 7F 21 11
+  LID 0x07: negative 7F 21 11
+  LID 0x08: negative 7F 21 11
+  LID 0x09: negative 7F 21 11
+  LID 0x0A: negative 7F 21 11
+  LID 0x0B: negative 7F 21 11
+  LID 0x0C: negative 7F 21 11
+  LID 0x0D: negative 7F 21 11
+  LID 0x0E: negative 7F 21 11
+  LID 0x0F: negative 7F 21 11
+  LID 0x10: negative 7F 21 11
+  LID 0x20: negative 7F 21 11
+  LID 0x40: negative 7F 21 11
+  LID 0x80: negative 7F 21 11
+  LID 0x81: negative 7F 21 11
+  LID 0x82: negative 7F 21 11
+  LID 0x83: negative 7F 21 11
+  LID 0x84: negative 7F 21 11
+  LID 0x90: negative 7F 21 11
+  LID 0x91: negative 7F 21 11
+  LID 0xC0: negative 7F 21 11
+  LID 0xC1: negative 7F 21 11
+  LID 0xD0: negative 7F 21 11
+  LID 0xD1: negative 7F 21 11
+  LID 0xFE: negative 7F 21 11
+  LID 0xFF: negative 7F 21 11
+
+Scanning with UDS (10 01)...
+  probe TX=790 RX=798  [OBD functional (all ECUs)] ... no reply
+  probe TX=793 RX=79B  [SMK (smart key unit)] ... no reply
+  probe TX=7A3 RX=7AB  [PDM (passenger door module)] ... no reply
+  probe TX=7A5 RX=7AD  [TPMS] ... no reply
+  probe TX=7A6 RX=7AE  [TCU / telematics (UVO)] ... no reply
+  probe TX=7A7 RX=7AF  [PGS / SPAS (parking guidance)] ... no reply
+  probe TX=7B0 RX=7B8  [ABS / ESC (Anti-lock Brake / Electronic Stability Control)] ... no reply
+  probe TX=7B2 RX=7BA  [ABS alternate] ... no reply
+  probe TX=7B4 RX=7BC  [ESC alternate] ... no reply
+  probe TX=7C2 RX=7CA  [BCM (Body Control Module)] ... no reply
+  probe TX=7C3 RX=7CB  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C4 RX=7CC  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C5 RX=7CD  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C6 RX=7CE  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C7 RX=7CF  [BCM (alternate address seen on some models)] ... no reply
+  probe TX=7C8 RX=7D0  [AVN (head unit)] ... no reply
+  probe TX=7CB RX=7D3  [external amplifier] ... no reply
+  probe TX=7D1 RX=7D9  [SRS / Airbag (primary HKMC address)] ... REPLY 7F 10 12  <-- ECU found
+  probe TX=7D2 RX=7DA  [SRS / Airbag (alternate HKMC address)] ... REPLY 50 01  <-- ECU found
+  probe TX=7D3 RX=7DB  [SRS / Airbag (alternate address seen on some models)] ... no reply
+  probe TX=7D4 RX=7DC  [SRS / Airbag (alternate address seen on some models)] ... REPLY 7F 10 12  <-- ECU found
+  probe TX=7D5 RX=7DD  [SRS / Airbag (alternate address seen on some models)] ... no reply
+  probe TX=7D6 RX=7DE  [SRS / Airbag (alternate address seen on some models)] ... no reply
+  probe TX=7D7 RX=7DF  [SRS / Airbag (alternate address seen on some models)] ... no reply
+  probe TX=7E0 RX=7E8  [ECM / PCM (Engine Control Module) [also OBD-II default]] ... REPLY 7F 10 12  <-- ECU found
+  probe TX=7E1 RX=7E9  [TCM (Automatic Transmission Control Module)] ... no reply
+  UDS: 4 ECU(s) found.
+
+==============================
+ [UDS]  TX=0x7D1  RX=0x7D9
+ SRS / Airbag (primary HKMC address)
+==============================
+
+Reading DTCs via UDS service 0x19 (ReadDTCInformation)...
+  raw response of session request: 7F 10 12
+  no response
+
+Reading HISTORICAL DTCs via UDS 0x19 (extended queries)...
+  0x19 0x0A: 7F 19 11
+  No historical DTCs found via extended queries.
+
+Probing service 0x22 (ReadDataByIdentifier) for HKMC DIDs...
+  No UDS DIDs responded.
+
+Probing service 0x21 (ReadDataByLocalIdentifier) for DTC data...
+  LID 0x01: 61 01 D7 E3 EF 01 00 00 00 11 FF 95 FF 00 00 00 00 FF FF FF 15 D0 F4 00 00 00 00 FF 7E B1 08 15 07 EF 00 00 FF FF FF FF FF
+  LID 0x02: negative 7F 21 12
+  LID 0x03: negative 7F 21 12
+  LID 0x04: negative 7F 21 12
+  LID 0x05: negative 7F 21 12
+  LID 0x06: negative 7F 21 12
+  LID 0x07: negative 7F 21 12
+  LID 0x08: negative 7F 21 12
+  LID 0x09: negative 7F 21 12
+  LID 0x0A: 61 0A 03 00 00 00 F8 07 00
+    ^^^ LID 0x0A: 3 DTC(s) stored
+  LID 0x0B: negative 7F 21 12
+  LID 0x0C: negative 7F 21 12
+  LID 0x0D: negative 7F 21 12
+  LID 0x0E: negative 7F 21 12
+  LID 0x0F: negative 7F 21 12
+  LID 0x10: negative 7F 21 12
+  LID 0x20: negative 7F 21 12
+  LID 0x40: negative 7F 21 12
+  LID 0x80: negative 7F 21 12
+  LID 0x81: negative 7F 21 12
+  LID 0x82: negative 7F 21 12
+  LID 0x83: negative 7F 21 12
+  LID 0x84: negative 7F 21 12
+  LID 0x90: negative 7F 21 12
+  LID 0x91: negative 7F 21 12
+  LID 0xC0: negative 7F 21 12
+  LID 0xC1: negative 7F 21 12
+  LID 0xD0: negative 7F 21 12
+  LID 0xD1: negative 7F 21 12
+  LID 0xFE: negative 7F 21 12
+  LID 0xFF: negative 7F 21 12
+  NOTE: DTC codes below are decoded with ISO 15031-6 bit rules applied
+  to a *proprietary* HKMC byte format.  Treat as approximate / indicative only.
+
+  === LID 0x01 decoded: 3 DTC record(s) x 13 bytes ===
+  Record 0: D7 E3 EF 01 00 00 00 11 FF 95 FF 00 00
+    status=0xD7 [LAMP | PEND | ACTIVE]  DTC=U23EF  occur=0x01
+  Record 1: 00 00 FF FF FF 15 D0 F4 00 00 00 00 FF
+    status=0x00 [none]  DTC=P00FF  occur=0xFF
+  Record 2: 7E B1 08 15 07 EF 00 00 FF FF FF FF FF
+    status=0x7E [HIST | CONF | PEND]  DTC=B3108  occur=0x15
+    Stopping message filter for TX=0x7D1  RX=0x7D9
+
+==============================
+ [UDS]  TX=0x7D2  RX=0x7DA
+ SRS / Airbag (alternate HKMC address)
+==============================
+
+Reading DTCs via UDS service 0x19 (ReadDTCInformation)...
+  raw response of session request: 50 03
+  no response
+
+Reading HISTORICAL DTCs via UDS 0x19 (extended queries)...
+  mask 0x08 (confirmed (stored, bit3)):
+    DTC B1346  failureType=0x00  status=0x89  [ACTIVE | CONFIRMED | LAMP]
+    DTC B1102  failureType=0x00  status=0x08  [CONFIRMED]
+  0x19 0x0A: 7F 19 12
+  Snapshot identification negative: 7F 19 12
+
+  Additional data for B1346 (full DTC 93 46 00, failure type 0x00):
+  Snapshot records (0x19 0x04):
+    request record 0xFF: negative response 7F 19 12
+    All-record request unavailable; trying records 0x01-0x04.
+    request record 0x01: negative response 7F 19 12
+    request record 0x02: negative response 7F 19 12
+    request record 0x03: negative response 7F 19 12
+    request record 0x04: negative response 7F 19 12
+  Extended data (0x19 0x06):
+    request record 0xFF: current DTC status 0x89
+      raw record data: FF 75 06 18 00 00 00 00 00
+  Raw record contents require the ECU manufacturer's definitions.
+
+  Additional data for B1102 (full DTC 91 02 00, failure type 0x00):
+  Snapshot records (0x19 0x04):
+    request record 0xFF: negative response 7F 19 12
+    All-record request unavailable; trying records 0x01-0x04.
+    request record 0x01: negative response 7F 19 12
+    request record 0x02: negative response 7F 19 12
+    request record 0x03: negative response 7F 19 12
+    request record 0x04: negative response 7F 19 12
+  Extended data (0x19 0x06):
+    request record 0xFF: current DTC status 0x08
+      raw record data: FF 01 00 10 00 00 00 00 00
+  Raw record contents require the ECU manufacturer's definitions.
+
+Probing service 0x22 (ReadDataByIdentifier) for HKMC DIDs...
+  DID 0xF101: 55 42 32 34  → "UB24"
+  DID 0xF102: 30 34 53 30 30 35 37 31 34 30 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 37 39 32 39 31 36 31 41 20 20 20 20 37 39 36 43 36 33 31 39 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20  → "04S0057140                            7929161A    796C6319                                                    "
+    Part number  : 04S0057140
+    Cal SW ID    : 7929161A
+    HW version   : 796C6319
+
+Probing service 0x21 (ReadDataByLocalIdentifier) for DTC data...
+  LID 0x01: negative 7F 21 11
+  LID 0x02: negative 7F 21 11
+  LID 0x03: negative 7F 21 11
+  LID 0x04: negative 7F 21 11
+  LID 0x05: negative 7F 21 11
+  LID 0x06: negative 7F 21 11
+  LID 0x07: negative 7F 21 11
+  LID 0x08: negative 7F 21 11
+  LID 0x09: negative 7F 21 11
+  LID 0x0A: negative 7F 21 11
+  LID 0x0B: negative 7F 21 11
+  LID 0x0C: negative 7F 21 11
+  LID 0x0D: negative 7F 21 11
+  LID 0x0E: negative 7F 21 11
+  LID 0x0F: negative 7F 21 11
+  LID 0x10: negative 7F 21 11
+  LID 0x20: negative 7F 21 11
+  LID 0x40: negative 7F 21 11
+  LID 0x80: negative 7F 21 11
+  LID 0x81: negative 7F 21 11
+  LID 0x82: negative 7F 21 11
+  LID 0x83: negative 7F 21 11
+  LID 0x84: negative 7F 21 11
+  LID 0x90: negative 7F 21 11
+  LID 0x91: negative 7F 21 11
+  LID 0xC0: negative 7F 21 11
+  LID 0xC1: negative 7F 21 11
+  LID 0xD0: negative 7F 21 11
+  LID 0xD1: negative 7F 21 11
+  LID 0xFE: negative 7F 21 11
+  LID 0xFF: negative 7F 21 11
+    Stopping message filter for TX=0x7D2  RX=0x7DA
+
+==============================
+ [UDS]  TX=0x7D4  RX=0x7DC
+ SRS / Airbag (alternate address seen on some models)
+==============================
+
+Reading DTCs via UDS service 0x19 (ReadDTCInformation)...
+  raw response of session request: 7F 10 12
+  no response
+
+Reading HISTORICAL DTCs via UDS 0x19 (extended queries)...
+  No historical DTCs found via extended queries.
+
+Probing service 0x22 (ReadDataByIdentifier) for HKMC DIDs...
+  No UDS DIDs responded.
+
+Probing service 0x21 (ReadDataByLocalIdentifier) for DTC data...
+  LID 0x01: 61 01 07
+  LID 0x02: negative 7F 21 12
+  LID 0x03: negative 7F 21 12
+  LID 0x04: negative 7F 21 12
+  LID 0x05: negative 7F 21 12
+  LID 0x06: negative 7F 21 12
+  LID 0x07: negative 7F 21 12
+  LID 0x08: negative 7F 21 12
+  LID 0x09: negative 7F 21 12
+  LID 0x0A: negative 7F 21 12
+  LID 0x0B: negative 7F 21 12
+  LID 0x0C: negative 7F 21 12
+  LID 0x0D: negative 7F 21 12
+  LID 0x0E: negative 7F 21 12
+  LID 0x0F: negative 7F 21 12
+  LID 0x10: negative 7F 21 12
+  LID 0x20: negative 7F 21 12
+  LID 0x40: negative 7F 21 12
+  LID 0x80: negative 7F 21 12
+  LID 0x81: negative 7F 21 12
+  LID 0x82: negative 7F 21 12
+  LID 0x83: negative 7F 21 12
+  LID 0x84: negative 7F 21 12
+  LID 0x90: negative 7F 21 12
+  LID 0x91: negative 7F 21 12
+  LID 0xC0: negative 7F 21 12
+  LID 0xC1: negative 7F 21 12
+  LID 0xD0: negative 7F 21 12
+  LID 0xD1: negative 7F 21 12
+  LID 0xFE: negative 7F 21 12
+  LID 0xFF: negative 7F 21 12
+    Stopping message filter for TX=0x7D4  RX=0x7DC
+
+==============================
+ [UDS]  TX=0x7E0  RX=0x7E8
+ ECM / PCM (Engine Control Module) [also OBD-II default]
+==============================
+
+Reading DTCs via UDS service 0x19 (ReadDTCInformation)...
+  raw response of session request: 7F 10 12
+  no response
+
+Reading HISTORICAL DTCs via UDS 0x19 (extended queries)...
+  0x19 0x0A: 7F 19 11
+  No historical DTCs found via extended queries.
+
+Probing service 0x22 (ReadDataByIdentifier) for HKMC DIDs...
+  No UDS DIDs responded.
+
+Probing service 0x21 (ReadDataByLocalIdentifier) for DTC data...
+  LID 0x01: negative 7F 21 11
+  LID 0x02: negative 7F 21 11
+  LID 0x03: negative 7F 21 11
+  LID 0x04: negative 7F 21 11
+  LID 0x05: negative 7F 21 11
+  LID 0x06: negative 7F 21 11
+  LID 0x07: negative 7F 21 11
+  LID 0x08: negative 7F 21 11
+  LID 0x09: negative 7F 21 11
+  LID 0x0A: negative 7F 21 11
+  LID 0x0B: negative 7F 21 11
+  LID 0x0C: negative 7F 21 11
+  LID 0x0D: negative 7F 21 11
+  LID 0x0E: negative 7F 21 11
+  LID 0x0F: negative 7F 21 11
+  LID 0x10: negative 7F 21 11
+  LID 0x20: negative 7F 21 11
+  LID 0x40: negative 7F 21 11
+  LID 0x80: negative 7F 21 11
+  LID 0x81: negative 7F 21 11
+  LID 0x82: negative 7F 21 11
+  LID 0x83: negative 7F 21 11
+  LID 0x84: negative 7F 21 11
+  LID 0x90: negative 7F 21 11
+  LID 0x91: negative 7F 21 11
+  LID 0xC0: negative 7F 21 11
+  LID 0xC1: negative 7F 21 11
+  LID 0xD0: negative 7F 21 11
+  LID 0xD1: negative 7F 21 11
+  LID 0xFE: negative 7F 21 11
+  LID 0xFF: negative 7F 21 11
+    Stopping message filter for TX=0x7E0  RX=0x7E8
+
+======================================================
+  DTC SUMMARY
+======================================================
+
+  [KWP]  TX=0x7D1  RX=0x7D9  SRS / Airbag (primary HKMC address)
+    (no DTCs)
+
+  [KWP]  TX=0x7D2  RX=0x7DA  SRS / Airbag (alternate HKMC address)
+    (no DTCs)
+
+  [KWP]  TX=0x7D4  RX=0x7DC  SRS / Airbag (alternate address seen on some models)
+    (no DTCs)
+
+  [KWP]  TX=0x7E0  RX=0x7E8  ECM / PCM (Engine Control Module) [also OBD-II default]
+    (no DTCs)
+
+  [UDS]  TX=0x7D1  RX=0x7D9  SRS / Airbag (primary HKMC address)
+    (no DTCs)
+
+  [UDS]  TX=0x7D2  RX=0x7DA  SRS / Airbag (alternate HKMC address)
+    B1102  status=0x08  [CONFIRMED]
+    B1346  status=0x89  [ACTIVE | CONFIRMED | LAMP]
+
+  [UDS]  TX=0x7D4  RX=0x7DC  SRS / Airbag (alternate address seen on some models)
+    (no DTCs)
+
+  [UDS]  TX=0x7E0  RX=0x7E8  ECM / PCM (Engine Control Module) [also OBD-II default]
+    (no DTCs)
+
+  Total unique DTCs across all ECUs: 2
+======================================================
+
+Done.

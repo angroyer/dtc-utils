@@ -1,0 +1,64 @@
+Using J2534 interface: 6531-Bosch
+  DLL: C:\Program Files (x86)\Bosch\VTX-VCI\VCI Software (6531-Bosch)\Products\6531-Bosch\Dynamic Link Libraries\BVTX4J32.dll
+Connected (ISO15765 @ 500 kbps)
+
+Discovering ECUs via OBD-II functional request (Mode 01, PID 00)...
+  Functional discovery filter unavailable: [ERR_INVALID_FILTER_ID] Invalid Filter ID value
+  Falling back to individual slot probing...
+  Found ECU: TX=0x7E0  RX=0x7E8  [ECM/PCM (engine)]
+    No valid Mode 01 PID 00 response from RX=0x7E9.
+    No valid Mode 01 PID 00 response from RX=0x7EA.
+    No valid Mode 01 PID 00 response from RX=0x7EB.
+    No valid Mode 01 PID 00 response from RX=0x7EC.
+    No valid Mode 01 PID 00 response from RX=0x7ED.
+    No valid Mode 01 PID 00 response from RX=0x7EE.
+    No valid Mode 01 PID 00 response from RX=0x7EF.
+
+==================================================
+  ECU: ECM/PCM (engine)  (TX=0x7E0  RX=0x7E8)
+==================================================
+  VIN: UU1HSDJ9F54502991
+  Mode 03 raw: 43 01 03 80
+  [STORED]  P0380
+  Mode 07 raw: 47 01 03 80
+  [PENDING]  P0380
+  Mode 0A raw: 4A 00
+  Mode 0A: no permanent DTCs
+
+  Freeze frames 0-15:
+    Frame 0: P0380 [STORED | PENDING]
+    Measurements (when this frame was recorded):
+    Calculated engine load (PID 04): no response (unsupported or unavailable)
+    Coolant temperature (PID 05): 22.00 C
+    Intake manifold absolute pressure (MAP) (PID 0B): 10.00 kPa absolute
+    Engine speed (PID 0C): 852.75 rpm
+    Vehicle speed (PID 0D): 1.00 km/h
+    Intake air temperature (PID 0F): 20.00 C
+    Mass air flow (PID 10): 5.97 g/s
+    Absolute throttle position (PID 11): 90.20 %
+    Barometric pressure (PID 33): 100.00 kPa absolute
+    Frame 1: no response (unsupported or unavailable)
+    Frame 2: no response (unsupported or unavailable)
+    Frame 3: no response (unsupported or unavailable)
+    Frame 4: no response (unsupported or unavailable)
+    Frame 5: no response (unsupported or unavailable)
+    Frame 6: no response (unsupported or unavailable)
+    Frame 7: no response (unsupported or unavailable)
+    Frame 8: no response (unsupported or unavailable)
+    Frame 9: no response (unsupported or unavailable)
+    Frame 10: no response (unsupported or unavailable)
+    Frame 11: no response (unsupported or unavailable)
+    Frame 12: no response (unsupported or unavailable)
+    Frame 13: no response (unsupported or unavailable)
+    Frame 14: no response (unsupported or unavailable)
+    Frame 15: no response (unsupported or unavailable)
+  Frame probe results: 1 with an associated DTC, 0 with no DTC, 15 unavailable or unconfirmed.
+  Other frame numbers and manufacturer-specific snapshots were not checked.
+
+==================================================
+SUMMARY
+==================================================
+  ECM/PCM (engine) – stored:    P0380
+  ECM/PCM (engine) – pending:   P0380
+
+Done.
