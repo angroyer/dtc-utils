@@ -1,0 +1,67 @@
+Using J2534 interface: 6531-Bosch
+  DLL: C:\Program Files (x86)\Bosch\VTX-VCI\VCI Software (6531-Bosch)\Products\6531-Bosch\Dynamic Link Libraries\BVTX4J32.dll
+Connected (ISO15765 @ 500 kbps)
+
+[UDS] TX=0x7D2 RX=0x7DA
+  Session response: 50 01
+
+Reading DTCs via UDS service 0x19 (ReadDTCInformation)...
+  raw response of session request: 50 03
+  no response
+
+Reading HISTORICAL DTCs via UDS 0x19 (extended queries)...
+  mask 0x08 (confirmed (stored, bit3)):
+    DTC B1346  failureType=0x00  status=0x89  [ACTIVE | CONFIRMED | LAMP]
+    DTC B1102  failureType=0x00  status=0x08  [CONFIRMED]
+  0x19 0x0A: 7F 19 12
+  Snapshot identification negative: 7F 19 12
+
+  Additional data for B1346 (full DTC 93 46 00, failure type 0x00):
+  Snapshot records (0x19 0x04):
+    request record 0xFF: negative response 7F 19 12
+    All-record request unavailable; trying records 0x01-0x04.
+    request record 0x01: negative response 7F 19 12
+    request record 0x02: negative response 7F 19 12
+    request record 0x03: negative response 7F 19 12
+    request record 0x04: negative response 7F 19 12
+  Extended data (0x19 0x06):
+    request record 0xFF: current DTC status 0x89
+      raw record data: FF 75 06 18 00 00 00 00 00
+  Raw record contents require the ECU manufacturer's definitions.
+
+  Additional data for B1102 (full DTC 91 02 00, failure type 0x00):
+  Snapshot records (0x19 0x04):
+    request record 0xFF: negative response 7F 19 12
+    All-record request unavailable; trying records 0x01-0x04.
+    request record 0x01: negative response 7F 19 12
+    request record 0x02: negative response 7F 19 12
+    request record 0x03: negative response 7F 19 12
+    request record 0x04: negative response 7F 19 12
+  Extended data (0x19 0x06):
+    request record 0xFF: current DTC status 0x08
+      raw record data: FF 01 00 10 00 00 00 00 00
+  Raw record contents require the ECU manufacturer's definitions.
+
+Reading ECU Identification
+  Extended session response: 50 03
+DID 0xF100: 55 42 20 20 20 20 39 35 39 31 30 2D 31 57 35 30 30 44 45 50 2C 44 53 32 53 43 32 50 54 2D 2D 2D 45 47 31 2D 2D 32 30 31 32 30 35 31 32 30 31 30 35 30 31 20 20 05 13 05 05 1F 01 FF FF FF FF FF FF FF FF FF FF FF FF 01 01 -> 
+b'UB    95910-1W500DEP,DS2SC2PT---EG1--20120512010501  \x05\x13\x05\x05\x1f\x01\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\x01\x01'
+
+Reading squibs for B1346  status=0x89  [AIRBAG SQUIB RESISTANCE]
+  Extended session response: 50 03
+DID 0x01D0: FF FF F0 00 73 BF FF FF 00 3C 00 3E 3D 3C 3B 00 00 3D 3D 00 00 00 00 3C 46 -> 
+  [00] Driver Airbag Stage 1 (B1346): 0xFF -> OPEN CIRCUIT (MAX)
+  [01] Driver Airbag Stage 2 (Unused): 0xFF -> OPEN CIRCUIT (MAX)
+  [09] Passenger Airbag: 0x3C -> 3.00 Ω (OK)
+  [11] Driver Pretensioner: 0x3E -> 3.10 Ω (OK)
+  [12] Passenger Pretensioner: 0x3D -> 3.05 Ω (OK)
+  [13] Driver Side Airbag: 0x3C -> 3.00 Ω (OK)
+  [14] Passenger Side Airbag: 0x3B -> 2.95 Ω (OK)
+  [17] Left Curtain Airbag: 0x3D -> 3.05 Ω (OK)
+  [18] Right Curtain Airbag: 0x3D -> 3.05 Ω (OK)
+  [23] Aux Squib 1: 0x3C -> 3.00 Ω (OK)
+  [24] Aux Squib 2: 0x46 -> 3.50 Ω (OK)
+
+[UDS] DTC summary:
+  B1346  status=0x89   [ACTIVE | CONFIRMED | LAMP]
+  B1102  status=0x08   [CONFIRMED]

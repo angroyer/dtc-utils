@@ -6,6 +6,9 @@ Uses Shamtam/PyJ2534 (https://github.com/Shamtam/PyJ2534).
 
 import os
 import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+
 import time
 import struct
 
@@ -836,6 +839,8 @@ def main():
                     for code, status in hist:
                         summary[ecu_key].setdefault(code, status)
                     probe_local_ids(iface, channel, txid, rxid)
+                except Exception as e:
+                    print(f"    Error while probing ECU TX=0x{txid:03X}  RX=0x{rxid:03X}: {e}")
                 finally:
                     iface.PassThruStopMsgFilter(channel_id=channel, filter_id=fid)
 
@@ -864,7 +869,10 @@ def main():
                         summary[ecu_key].setdefault(code, status)
                     probe_uds_dids(iface, channel, txid, rxid)
                     probe_local_ids(iface, channel, txid, rxid)
+                except Exception as e:
+                    print(f"    Error while probing ECU TX=0x{txid:03X}  RX=0x{rxid:03X}: {e}")
                 finally:
+                    print(f"    Stopping message filter for TX=0x{txid:03X}  RX=0x{rxid:03X}")
                     iface.PassThruStopMsgFilter(channel_id=channel, filter_id=fid)
 
     finally:
