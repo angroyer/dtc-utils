@@ -47,6 +47,8 @@ In short: OBD-II mode `0x03` will only reliably return **emission-related P-code
 This set of tools allows communicating over the OBD port of KIA cars. Their primary goals are to retrieve OBD DTC:
  * `read_obd_dtc.py` - Read (P) codes with OBD II protocol
  * `read_ecu_dtc.py` - Firsct scan ECU presence and then read all codes directly from the found ECUs with UDS or KWP2000 protocols
+ * `read_srs_dtc.py` - Read DTCs from ECU 0x7D2 and probe squib data if B1346 is reported
+ * `read_srs_live.py` - Display live SRS data from DID 0x01D0
  * `clear_obd_dtc.py` - Clear emission-related codes on discovered OBD-II ECUs
 
 ## Implementation
@@ -90,6 +92,52 @@ data is shown as raw hex because its layout and meaning can be manufacturer
 specific; availability depends on the ECU and diagnostic session. These reads
 do not clear DTCs. Airbag diagnosis and repairs should be handled by a
 qualified technician.
+
+To scan only ECU TX `0x7D2` / RX `0x7DA` using UDS and probe squib data when
+B1346 appears in the results:
+```bash
+C:\Users\XXXXX\AppData\Local\Programs\Python\Python313-32\python.exe read_srs_dtc.py
+```
+The squib probe uses UDS data identifiers only. It displays the extended-session
+response and each candidate DID's raw data, negative response (with NRC), timeout,
+or malformed response. `read_squibs` returns a dictionary of DID to raw payload
+bytes for valid, nonempty responses. If no candidate returns data, it reports
+that explicitly. These candidate DIDs are not verified for every SRS ECU;
+the correct identifiers and data layouts require manufacturer-specific
+definitions. A negative response such as `7F 22 31` (request out of range)
+does not identify the correct DID, and a timeout does not prove a DID is
+unsupported. If extended-session entry fails, the probe still attempts reads
+in the current session.
+The UDS history query includes supported DTCs, which may not be active or stored.
+Squib values are heuristic interpretations of ECU data and require
+manufacturer-specific verification; they do not establish a diagnosis.
+
+### Live SRS data (DID 0x01D0)
+
+```bash
+C:\Users\XXXXX\AppData\Local\Programs\Python\Python313-32\python.exe read_srs_live.py
+```
+
+This script connects to ECU TX `0x7D2` / RX `0x7DA` at 500 kbps and enters
+the extended UDS session once. It repeatedly sends `22 01 D0`, waiting
+0.5 seconds after each completed request. The console refreshes the same view
+in place without appending samples using ANSI cursor-home and screen-clear
+controls, without configuring Windows console modes through `kernel32`.
+Use an ANSI-enabled terminal, such as Windows Terminal or the VS Code
+integrated terminal; older consoles may display escape sequences literally.
+Each timestamped sample shows raw hex and the existing Continental 1W500 squib
+interpretation. Redirected output is written as successive samples without
+terminal control sequences. Timeouts, negative responses and malformed replies
+are displayed instead of stale measurements.
+Session-entry failure stops the script. Press Ctrl+C to stop and release
+the filter, channel and interface.
+
+No DTC scan or B1346 detection is required. This script does not clear codes
+or command actuators. The decoding is ECU-specific and requires manufacturer
+verification; it is not a diagnosis. Use only while safely parked and leave
+airbag diagnosis and repairs to a qualified technician.
+
+### Example DTC summary
 
 Final summary of `read_ecu_dtc.py` will look as follows:
 ```bash

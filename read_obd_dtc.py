@@ -17,6 +17,9 @@ Uses Shamtam/PyJ2534 (https://github.com/Shamtam/PyJ2534).
 
 import os
 import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+
 import time
 import struct
 
